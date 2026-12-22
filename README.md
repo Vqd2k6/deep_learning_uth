@@ -50,7 +50,7 @@
 | STT | Họ và Tên | MSSV | Vai trò | Phụ trách chính |
 | :-: | :--- | :---: | :---: | :--- |
 | **01** | *(Điền tên thành viên 1)* | *(Điền MSSV)* | Nhóm trưởng | Điều phối chung, Kiến trúc ViT & Thực hành Lab |
-| **02** | *Cao Hoàng Long* | *072206004583* | Thành viên | Tiền xử lý dữ liệu Tiny ImageNet / CIFAR-100 & Augmentation |
+| **02** | *(Điền tên thành viên 2)* | *(Điền MSSV)* | Thành viên | Tiền xử lý dữ liệu Tiny ImageNet / CIFAR-100 & Augmentation |
 | **03** | *(Điền tên thành viên 3)* | *(Điền MSSV)* | Thành viên | Cài đặt Patch Embedding & Transformer Encoder |
 | **04** | *(Điền tên thành viên 4)* | *(Điền MSSV)* | Thành viên | Xây dựng mô hình CNN đối chứng (cùng số lượng tham số) |
 | **05** | *(Điền tên thành viên 5)* | *(Điền MSSV)* | Thành viên | Huấn luyện, Tinh chỉnh Hyperparameters & Đánh giá |
