@@ -1,0 +1,30 @@
+project:
+  name: "uth-dl-group09-vit-classification"
+  seed: 42
+
+dataset:
+  name: "tiny_imagenet"
+  image_size: 64
+  num_classes: 200
+  batch_size: 128
+  num_workers: 4
+
+vit:
+  patch_size: 8
+  embed_dim: 256
+  depth: 6
+  num_heads: 8
+  mlp_ratio: 4.0
+  dropout: 0.1
+  attn_dropout: 0.1
+
+cnn_baseline:
+  match_vit_params: true
+
+training:
+  epochs: 100
+  optimizer: "adamw"
+  lr: 3.0e-4
+  weight_decay: 0.05
+  warmup_epochs: 10
+  label_smoothing: 0.1
