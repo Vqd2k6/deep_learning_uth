@@ -51,7 +51,7 @@
 | :-: | :--- | :---: | :---: | :--- |
 | **01** | *(Điền tên thành viên 1)* | *(Điền MSSV)* | Nhóm trưởng | Điều phối chung, Kiến trúc ViT & Thực hành Lab |
 | **02** | *Cao Hoàng Long* | *072206004583* | Thành viên | Tiền xử lý dữ liệu Tiny ImageNet / CIFAR-100 & Augmentation |
-| **03** | *Đỗ Tiến Dũng* | *(Điền MSSV)* | Thành viên | Cài đặt Patch Embedding & Transformer Encoder |
+| **03** | *Đỗ Tiến Dũng* | *070206004564* | Thành viên | Cài đặt Patch Embedding & Transformer Encoder |
 | **04** | *(Điền tên thành viên 4)* | *(Điền MSSV)* | Thành viên | Xây dựng mô hình CNN đối chứng (cùng số lượng tham số) |
 | **05** | *Nguyễn Hữu Anh Khoa* | *068206000625* | Thành viên | Huấn luyện, Tinh chỉnh Hyperparameters & Đánh giá |
 | **06** | *Nguyễn Khánh Hiền* | *056306006423* | Thành viên | Trực quan hóa Self-Attention (Attention Rollout) |
