@@ -54,7 +54,7 @@
 | **03** | *(Điền tên thành viên 3)* | *(Điền MSSV)* | Thành viên | Cài đặt Patch Embedding & Transformer Encoder |
 | **04** | *(Điền tên thành viên 4)* | *(Điền MSSV)* | Thành viên | Xây dựng mô hình CNN đối chứng (cùng số lượng tham số) |
 | **05** | *(Điền tên thành viên 5)* | *(Điền MSSV)* | Thành viên | Huấn luyện, Tinh chỉnh Hyperparameters & Đánh giá |
-| **06** | *(Điền tên thành viên 6)* | *(Điền MSSV)* | Thành viên | Trực quan hóa Self-Attention (Attention Rollout) |
+| **06** | *Nguyễn Khánh Hiền* | *056306006423* | Thành viên | Trực quan hóa Self-Attention (Attention Rollout) |
 | **07** | *(Điền tên thành viên 7)* | *(Điền MSSV)* | Thành viên | Tổng hợp Báo cáo kỹ thuật & Thiết kế Slide Thuyết trình |
 
 ---
