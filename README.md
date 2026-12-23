@@ -160,7 +160,7 @@ Dự án sử dụng [**`uv`**](https://docs.astral.sh/uv/) để quản lý mô
 
 ```bash
 uv sync
-uv run python Lab/lab1/fashion_mnist.py
+uv run jupyter lab Lab/lab1/fashion_mnist.ipynb
 uv add <ten-thu-vien>
 uv run tensorboard --logdir=Lab/lab2/runs
 ```

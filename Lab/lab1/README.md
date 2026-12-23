@@ -55,7 +55,7 @@ Trước khi bắt tay vào code, hãy ôn lại các khái niệm cốt lõi tr
 ---
 
 ## 📦 Sản phẩm cần nộp (Deliverables)
-1. Code Python / Notebook tự cài đặt (`lab1_fashion_mnist.py` hoặc `.ipynb`).
+1. Jupyter Notebook tự cài đặt (`fashion_mnist.ipynb`).
 2. Báo cáo ngắn gọn (Brief report) nhận xét quá trình thử nghiệm hyperparameters.
 3. Biểu đồ Loss (`outputs/loss_curve.png`).
 4. Hình ảnh so sánh nhãn dự đoán và thực tế (`outputs/predictions_vs_actual.png`).
