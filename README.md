@@ -55,7 +55,7 @@
 | **04** | *(Điền tên thành viên 4)* | *(Điền MSSV)* | Thành viên | Xây dựng mô hình CNN đối chứng (cùng số lượng tham số) |
 | **05** | *Nguyễn Hữu Anh Khoa* | *068206000625* | Thành viên | Huấn luyện, Tinh chỉnh Hyperparameters & Đánh giá |
 | **06** | *Nguyễn Khánh Hiền* | *056306006423* | Thành viên | Trực quan hóa Self-Attention (Attention Rollout) |
-| **07** | *(Điền tên thành viên 7)* | *(Điền MSSV)* | Thành viên | Tổng hợp Báo cáo kỹ thuật & Thiết kế Slide Thuyết trình |
+| **07** | *Trần Thị Thu Hằng* | *066306012819* | Thành viên | Tổng hợp Báo cáo kỹ thuật & Thiết kế Slide Thuyết trình |
 
 ---
 
