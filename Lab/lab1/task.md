@@ -80,11 +80,17 @@ Mỗi thành viên điền các dòng thực nghiệm của mình trước khi h
 | :---: | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
 | T1 | Baseline | Config chuẩn mục 1 | — | — | — | — | — |
 | T2 | | | — | — | — | — | — |
-| T3 | | | — | — | — | — | — |
+| T3 | Learning rate cố định | `1e-4` | 2.2253 | 2.2204 (cuối) | 35.18 | 81.91 | Loss giảm rất chậm; LR quá nhỏ cho 10 epochs. |
+| T3 | Learning rate cố định | `1e-3` | 0.8454 | 0.8408 (cuối) | 67.91 | 80.73 | Hội tụ nhanh hơn `1e-4`, nhưng accuracy vẫn thấp hơn các LR lớn hơn trong thử nghiệm này. |
+| T3 | Learning rate cố định (baseline) | `0.01` | 0.4266 | 0.4877 (cuối) | 82.92 | 79.32 | Học ổn định; làm mốc so sánh với StepLR. |
+| T3 | Learning rate cố định | `1e-1` | 0.2696 | 0.3693 (cuối) | 86.59 | 80.80 | Accuracy cao nhất trong các LR cố định đã thử; không quan sát thấy phân kỳ. |
+| T3 | `StepLR` (`step_size=5`, `gamma=0.1`) | `0.01 → 0.001` sau epoch 5 | 0.4663 | 0.4953 (cuối) | 82.40 | 82.28 | LR giảm đúng sau epoch 5; trong 10 epochs, kết quả thấp hơn LR cố định `0.01`. |
 | T4 | | | — | — | — | — | — |
 | T5 | | | — | — | — | — | — |
 | T6 | | | — | — | — | — | — |
 | T7 | Error analysis | Top các cặp lớp nhầm | — | — | — | — | — |
+
+**Kết luận T3:** Với cùng seed, thứ tự batch, kiến trúc và số epoch, `1e-4` học quá chậm; tăng LR cải thiện loss và accuracy trong phạm vi đã thử, với `1e-1` cho accuracy cao nhất. Không thấy phân kỳ ở `1e-1`. `StepLR` giảm LR sau epoch 5 nhưng chưa cải thiện kết quả so với LR cố định `0.01` trong 10 epochs.
 
 ---
 

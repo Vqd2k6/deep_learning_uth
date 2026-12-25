@@ -60,6 +60,8 @@ Trước khi bắt tay vào code, hãy ôn lại các khái niệm cốt lõi tr
 3. Biểu đồ Loss (`outputs/loss_curve.png`).
 4. Hình ảnh so sánh nhãn dự đoán và thực tế (`outputs/predictions_vs_actual.png`).
 
+Giải thích dễ hiểu cho phần Learning Rate và Scheduler (T3): [`T3_LR_Scheduler_Guide.md`](./T3_LR_Scheduler_Guide.md).
+
 ## 📚 Tài liệu tham khảo chính thức
 - [PyTorch Quickstart Tutorial (FashionMNIST)](https://pytorch.org/tutorials/beginner/basics/quickstart_tutorial.html)
 - [PyTorch Build the Neural Network](https://pytorch.org/tutorials/beginner/basics/buildmodel_tutorial.html)
