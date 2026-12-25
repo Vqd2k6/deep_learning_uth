@@ -2,6 +2,8 @@
 
 > **Nguồn đề bài**: `Slide/Chapter 3 - TRAINING DEEP NEURAL NETWORKS (1).pdf` — Trang 23
 
+![Đề bài Lab 2 - Practice 2: Pre-trained Neural Network Architectures](./problem.jpg)
+
 ---
 
 ## 🎯 Mục tiêu học tập (Objective)

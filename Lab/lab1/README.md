@@ -2,6 +2,8 @@
 
 > **Nguồn đề bài**: `Slide/Chapter 2 - ARTIFICIAL NEURAL NETWORKS.pdf` — Trang 19
 
+![Đề bài Lab 1 - Practice 1: PyTorch FashionMNIST Classification](./problem.jpg)
+
 ---
 
 ## 🎯 Mục tiêu học tập (Learn)

@@ -2,6 +2,8 @@
 
 > **Nguồn đề bài**: `Slide/Chapter 4 - FINE-TUNE MODELS AND TRAINING ALGORITHMS.pdf` — Trang 25
 
+![Đề bài Lab 3 - Practice 3: Get Started with Hugging Face](./problem.jpg)
+
 Bài thực hành gồm **2 bài tập nhỏ** tương ứng với 2 thư mục con:
 - [`exercise1_sentiment/`](./exercise1_sentiment/) — Phân tích cảm xúc với mô hình Pre-trained trên Hugging Face Hub.
 - [`exercise2_finetuning/`](./exercise2_finetuning/) — Fine-tune mô hình Pre-trained cho bài toán phân loại văn bản nhị phân (*Binary Text Classification*).
