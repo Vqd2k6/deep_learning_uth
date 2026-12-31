@@ -36,7 +36,7 @@ Mỗi thành viên điền **Họ tên / Tên nhánh** vào **1 dòng** và cậ
 
 | Mã | Vai trò / Chủ đề chuyên sâu | Phạm vi thực nghiệm & Câu hỏi cần đào sâu | Đầu ra mang tới buổi Discussion | Họ tên / Branch | Trạng thái |
 | :---: | :--- | :--- | :--- | :--- | :---: |
-| **T1** | **Lead: Baseline chuẩn (`ResNet18`), Đếm tham số & Chốt bản cuối** | Hoàn thiện baseline chuẩn `ResNet18` (Freeze) có TensorBoard sạch; kiểm chứng `requires_grad` trước/sau freeze, đo tốc độ inference, kiểm tra tính tái lập (`seed`). Review PR của T2–T7 và tổng hợp bản final trên `main` (chọn bản sạch nhất, không merge trực tiếp JSON 7 notebook). | Notebook baseline chuẩn + ảnh TensorBoard baseline + bản final chốt trên `main` | | `Trống` |
+| **T1** | **Lead: Baseline chuẩn (`ResNet18`), Đếm tham số & Chốt bản cuối** | Hoàn thiện baseline chuẩn `ResNet18` (Freeze) có TensorBoard sạch; kiểm chứng `requires_grad` trước/sau freeze, đo tốc độ inference, kiểm tra tính tái lập (`seed`). Review PR của T2–T7 và tổng hợp bản final trên `main` (chọn bản sạch nhất, không merge trực tiếp JSON 7 notebook). | Notebook baseline chuẩn + ảnh TensorBoard baseline + bản final chốt trên `main` | Trần Thanh Thuận / `lab2/t1-baseline-thuan31122026` | `Đang làm` |
 | **T2** | **Kiến trúc Pre-trained: Họ VGG (`VGG16` / `VGG16-BN`)** | Khám phá cấu trúc `vgg16`, adapt `model.classifier[6]`, đếm số tham số khổng lồ (~138M) so với `ResNet18` (~11M). Chạy **Freeze** (và thử **Fine-tune** block cuối nếu GPU cho phép). Phân tích lý do VGG tốn bộ nhớ/thời gian nhưng độ chính xác ra sao. | Bảng so sánh `VGG16` vs `ResNet18` (params, time/epoch, VRAM, accuracy) + ảnh TensorBoard + kết luận | | `Trống` |
 | **T3** | **Kiến trúc Pre-trained: Họ DenseNet (`DenseNet121`)** | Khám phá cấu trúc `densenet121`, adapt `model.classifier`. Tìm hiểu cơ chế *dense connections* (ghép nối đặc trưng qua các layer). Chạy **Freeze** (và thử mở khóa `denseblock4` nếu kịp). So sánh hiệu năng và tốc độ với `ResNet18` trên TensorBoard. | Bảng so sánh `DenseNet121` vs `ResNet18` + ảnh TensorBoard + giải thích kiến trúc | | `Trống` |
 | **T4** | **Kiến trúc Pre-trained: Nhẹ vs Sâu (`MobileNetV2` & `ResNet50`)** | Adapt `mobilenet_v2` (`model.classifier[1]`, gọn nhẹ ~3.5M params) và `resnet50` (`model.fc`, sâu ~25.6M params) ở chế độ Freeze *(nếu GPU hạn chế có thể tập trung kỹ 1 mạng và ghi chú rõ)*. Đánh đổi **Accuracy vs Params vs Thời gian train/inference** — gợi ý chọn model cho bài toán thực tế. | Bảng đánh đổi Accuracy/Params/Tốc độ + ảnh TensorBoard + kết luận ngắn | | `Trống` |
@@ -98,7 +98,7 @@ Mỗi thành viên điền **Họ tên / Tên nhánh** vào **1 dòng** và cậ
 
 | Mã | Mô hình / Chiến lược | Biến thay đổi | Tổng params / Trainable | Thiết bị & `n_train` | Train Loss | Test Loss | Test Acc (%) | Thời gian/epoch (s) | Nhận xét chính |
 | :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| T1 | `ResNet18` (Freeze) | Baseline chuẩn mục 1 | — | — | — | — | — | — | — |
+| T1 | `ResNet18` (Freeze) | Baseline chuẩn mục 1 | 11.181.642 / 5.130 | Quadro T1000, 50.000 | 0.3361 | 0.3763 | 86.98 | 0.94 (FC) | Trích xuất một lần 145.96 s. Macro F1 0.8699. |
 | T2 | `VGG16` | | — | — | — | — | — | — | — |
 | T3 | `DenseNet121` | | — | — | — | — | — | — | — |
 | T4 | `MobileNetV2` / `ResNet50` | | — | — | — | — | — | — | — |
