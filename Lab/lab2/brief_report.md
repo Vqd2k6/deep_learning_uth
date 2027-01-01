@@ -18,13 +18,21 @@
 
 | Mã | Mô hình / Chiến lược | Biến thay đổi | Tổng / Trainable Params | Thiết bị & split | Train Loss | Val / Test Loss | Test Acc (%) | s/ep | Ghi chú |
 | :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| T1 | `ResNet18` (Freeze) | Baseline chuẩn | `11,181,642 / 5,130` | — | — | — | — | — | — |
-| T2 | `VGG16` | Kiến trúc VGG | — | — | — | — | — | — | — |
-| T3 | `DenseNet121` | Kiến trúc DenseNet | — | — | — | — | — | — | — |
-| T4 | `MobileNetV2` / `ResNet50` | Nhẹ vs Sâu | — | — | — | — | — | — | — |
-| T5 | `ResNet18` | Scratch / Freeze / Layer4 / Full | — | — | — | — | — | — | — |
-| T6 | `ResNet18` | LR / Batch / Opt / Dropout / L2 | — | — | — | — | — | — | — |
-| **T7** | `ResNet18` (Freeze) | Transforms (`E0–E5`, 8 ep) | `11,181,642 / 5,130` | `MPS`, `5k/1k/2k` | `0.3630` *(E0)* | `0.4552` / `0.4545` | **`84.50%`** *(E0)* | `31.8` | Chi tiết mục 3 |
+| **T1** | `ResNet18` (Freeze) | Baseline chuẩn (`5 ep`) | `11,181,642 / 5,130` | `Quadro T1000`, `50k/10k` | `0.3361` | `—` / `0.3763` | `86.98%` | `0.94` *(FC)* | Extract 1 lần `145.96 s`; backbone `.eval()`; Macro F1 `0.8699`. |
+| **T2** | `VGG16` *(chưa xong)* | `32×32 + Norm(0.5)`, `SGD` | `134,301,514 / 40,970` | `CPU`, `50k/10k` | — | — | — | — | `VGG16_Freeze` mới chạy `Ep 1/5 Batch 1/782`; `ResNet18_Freeze` Ep 5 đạt `45.48%` (`1.5499 / 1.5715`). Cần chạy lại trên GPU. |
+| **T3** | `DenseNet121` | Freeze / FT `denseblock4` (`224`, `5 ep`) | `6,964,106 / 10,250` *(Frz)* | `MPS`, `50k/10k` | `0.2728` *(Frz)* / `0.0651` *(FT)* | `—` / `0.3096` *(Frz)* · `0.2565` *(FT)* | **`89.54%`** *(Frz)* / **`92.88%`** *(FT)* | `375.3` / `379.3` | Backbone đóng băng giữ `.eval()`; `ResNet18_Freeze` đối chứng `86.96%` (`129.7 s/ep`). |
+| **T4** | `MobileNetV2` / `ResNet50` | Freeze vs `ResNet18` (`224`, `5 ep`) | `2.24M / 12,810` *(MNv2)* · `23.53M / 20,490` *(R50)* | `RTX 3050`, `50k/10k` | `0.6879` *(MNv2)* / `0.4938` *(R50)* | `—` / `0.6479` *(MNv2)* · `0.5234` *(R50)* | `77.60%` *(MNv2)* / `81.91%` *(R50)* | `447.0` / `776.6` | `MobileNetV2` suy luận nhanh nhất (`1.89 ms/img`); `ResNet18` đối chứng `80.29%` (`model.train()`). |
+| **T5** | `ResNet18` | Scratch / Freeze / `layer4` / Full (`5 ep`) | `11.18M` (`5,130` Frz · `8.40M` Partial) | `Tesla T4`, `50k/10k` | `0.3361` *(Frz)* / `0.0310` *(Full)* | `—` / `0.3763` *(Frz)* · `0.1909` *(Full)* | `81.04%` / `86.98%` / `91.00%` / **`94.20%`** | `179.7` / `1.77` *(FC)* / `119.7` / `175.3` | `Full` cao nhất; `Partial` đạt `93.05%` ở Ep 4; `Freeze` tổng `126.60 s` (gồm extract `117.75 s`). |
+| **T6** | `ResNet18` (Freeze) | LR / Batch / Opt / Dropout / L2 (`5 ep`) | `11,181,642 / 5,130` | `Tesla T4`, `50k/10k` | `0.5660` *(Base)* / `0.6011` *(BS 32)* | `—` / `0.5827` *(Base)* · `0.5654` *(BS 32)* | `80.63%` *(Base Ep3)* / **`80.87%`** *(BS 32)* | `~113` | `lr=1e-3` > `1e-4` (`78.31%`) & `1e-2` (`79.13%` Ep4); `SGD+Mom` `80.20%`; `wd=1e-4` `80.03%`; `Dropout(0.2)` `79.84%` (`model.train()`). |
+| **T7** | `ResNet18` (Freeze) | Transforms (`E0–E5`, `8 ep`) | `11,181,642 / 5,130` | `MPS`, `5k/1k/2k` (`subset`) | `0.3630` *(E0)* | `0.4552` / `0.4545` | **`84.50%`** *(E0)* | `31.8` | Chi tiết mục 3; log TensorBoard dùng `val` để tránh rò rỉ tập `test`. |
+
+### Tổng hợp phát hiện chéo toàn nhóm (`T1–T7`)
+
+- **Chế độ `BatchNorm2d` khi đóng băng backbone (phát hiện quan trọng nhất):** Với cùng `ResNet18` Freeze trên `50k` ảnh `224×224`, nhóm giữ backbone ở `.eval()` (**T1**: `86.98%`, **T3**: `86.96%`, **T5**: `86.98%`) cao hơn khoảng **`+6.3–6.7%`** so với nhóm gọi `model.train()` trên cả mô hình bị đóng băng (**T4**: `80.29%`, **T6**: `80.63%`), do `running_mean/var` của `BatchNorm2d` vẫn bị cập nhật ngay cả khi `requires_grad = False`.
+- **So sánh kiến trúc pre-trained:** `DenseNet121 Freeze` (**T3**: `89.54%`) vượt `ResNet18 Freeze` (`86.96%`) nhưng chậm hơn `~2.9×` (`375.3` vs `129.7 s/ep` trên MPS); `DenseNet121 Finetune` đạt `92.88%` (bắt đầu overfitting khi `Train 97.76%`). Trong cùng điều kiện **T4**, `ResNet50` (`81.91%`, `23.53M`) > `ResNet18` (`80.29%`, `11.18M`) > `MobileNetV2` (`77.60%`, `2.24M`, suy luận nhanh nhất `1.89 ms/img`).
+- **Chiến lược Transfer Learning (T5):** Trọng số pre-trained giúp hội tụ vượt trội — ngay Ep 1 `Full` đạt `92.91%` và `Freeze` đạt `85.37%` (đều cao hơn `Scratch` sau 5 epoch là `81.04%`). Sau 5 epoch: `Full` (`94.20%`) > `Partial layer4` (`91.00%`, đỉnh Ep 4 `93.05%`) > `Freeze` (`86.98%`, nhanh gấp `~7×` so với `Scratch`).
+- **Siêu tham số & Regularization (T6):** Chi tiết trong [`t6_report.md`](./t6_report.md). Trong ngân sách 5 epoch, `Adam(lr=1e-3, batch_size=32)` cao nhất (`80.87%`); `lr=1e-2` dao động mạnh ở Ep 5 (`75.25%`), `lr=1e-4` học chậm (`78.31%`).
+- **Tiền xử lý đầu vào (T7):** Chi tiết mục 3 bên dưới (`Resize(224)` và ImageNet `mean/std` là hai yếu tố nâng chất lượng rõ rệt nhất).
 
 ---
 
@@ -33,7 +41,7 @@
 **Đã thực hiện**:
 - Notebook: [`submissions/t7_transforms_report_vqd2k6.ipynb`](./submissions/t7_transforms_report_vqd2k6.ipynb) (`MODE="subset"`, `5,000 train / 1,000 val / 2,000 test`, `8 epochs`, `MPS`, `PyTorch 2.13.0`).
 - Chạy `6` cấu hình cô lập từng biến (`E0–E5`) với vòng lặp trực tuyến chuẩn, giữ backbone ở `.eval()` để không làm lệch `BatchNorm2d`, kiểm chứng `save/load` (`max_logit_diff = 0.0`) và trọng số backbone không đổi.
-- Ghi TensorBoard tại `runs/t7_*`: `add_scalar` (`Loss/train`, `Loss/val`, `Accuracy/train`, `Accuracy/val`, `Time/epoch_sec`), `add_graph` (`t7_graph`), `add_images` (`Samples/E0..E5`), `add_figure` (`Eval/E0_confusion_matrix`, `Eval/per_class_f1`, `Predictions/E0_baseline_and_cm`).
+- Ghi TensorBoard tại `runs/t7_*`: `add_scalar` (`Loss/train`, `Loss/val`, `Accuracy/train`, `Accuracy/val`, `Time/epoch_sec` — dùng tập `val` tách riêng thay vì `test` để tránh rò rỉ dữ liệu kiểm thử; held-out `test` chỉ đánh giá sau khi huấn luyện), `add_graph` (`t7_graph`), `add_images` (`Samples/E0..E5`), `add_figure` (`Eval/E0_confusion_matrix`, `Eval/per_class_f1`, `Predictions/E0_baseline_and_cm`).
 
 **Kết quả thu được**:
 
@@ -59,5 +67,7 @@
 
 ## 4. Hạn chế & Tiếp theo
 
-- Kết quả T7 hiện chạy trên `subset` (`5k/1k/2k`, `8` epochs); cần chạy lại `MODE="full"` (`45k/5k/10k`, có thể thử `padding_mode="reflect"` cho `E4`) trên GPU trước khi ghép so sánh chính thức với bảng `50k/10k` của **T1–T6**.
-- Chờ số liệu PR của **T1–T6** để hoàn thiện bảng mục 2.
+- **T2 (`VGG16`):** Lượt chạy hiện tại trên CPU (`USE_SLIDE_TRANSFORM=True`, `SGD`) mới dừng ở `Ep 1/5 - Batch 1/782` — cần chạy lại trên Colab GPU với cấu hình chuẩn `224×224` + ImageNet `mean/std` + `backbone.eval()` để hoàn tất so sánh họ VGG.
+- **T4 & T6 (`BatchNorm2d` mode):** Khi đóng băng backbone nên giữ tầng đóng băng ở `.eval()` thay vì gọi `model.train()` toàn mạng để tránh làm trôi `running_mean/var` và so sánh công bằng với T1/T3/T5.
+- **T7 (`subset`):** Kết quả T7 chạy trên `subset` (`5k/1k/2k`, `8` epochs); đã ghi chú rõ và không trộn lẫn trực tiếp độ chính xác với các lượt `50k/10k`. Nếu cần bản mở rộng, có thể chạy `MODE="full"` và thử `padding_mode="reflect"` cho `E4`.
+- **T6 (`file size`):** Notebook `t6_hyperparam_reg_AnhKhoa.ipynb` nặng `9.33 MB` do nhúng ảnh output — lưu ý cho các bài Lab sau.
