@@ -57,7 +57,7 @@ Các kết quả được hiểu theo cấu hình baseline đã trao đổi:
 
 **Đánh giá:** Test accuracy tốt nhất là 80.63% ở epoch 3; đến epoch 5 train loss tiếp tục giảm nhưng test loss tăng so với epoch 3. Đây là dấu hiệu cần theo dõi, nhưng 5 epoch chưa đủ để khẳng định overfitting rõ rệt.
 
-![Output chỉ số baseline theo epoch](outputs/t6_baseline_metrics.png)
+![Output chỉ số baseline theo epoch](../outputs/members/t6_baseline_metrics.png)
 
 ## 4. Thí nghiệm learning rate
 
@@ -75,7 +75,7 @@ Các kết quả được hiểu theo cấu hình baseline đã trao đổi:
 
 **Đánh giá:** Các loss giảm và accuracy tăng qua từng epoch, nhưng đến epoch 5 accuracy vẫn thấp hơn baseline. Điều này phù hợp với khả năng learning rate nhỏ cập nhật chậm trong ngân sách 5 epoch; không chứng minh rằng `1e-4` kém hơn nếu được huấn luyện lâu hơn.
 
-![Output chỉ số learning rate 1e-4 theo epoch](outputs/t6_lr_1e-4_metrics.png)
+![Output chỉ số learning rate 1e-4 theo epoch](../outputs/members/t6_lr_1e-4_metrics.png)
 
 ### 4.2 Adam với `lr=1e-2`
 
@@ -91,11 +91,11 @@ Các kết quả được hiểu theo cấu hình baseline đã trao đổi:
 
 **Đánh giá:** Accuracy test cao nhất là 79.13% ở epoch 4, sau đó giảm xuống 75.25%; test loss cũng tăng lên 0.9247 ở epoch 5. Trong lần chạy này, `1e-2` có dấu hiệu cập nhật quá mạnh/không ổn định so với `1e-3`. Cần tránh kết luận tổng quát chỉ từ một lần chạy.
 
-![Output chỉ số learning rate 1e-2 theo epoch](outputs/t6_lr_1e-2_metrics.png)
+![Output chỉ số learning rate 1e-2 theo epoch](../outputs/members/t6_lr_1e-2_metrics.png)
 
 Ảnh TensorBoard bên dưới là ảnh chụp được gửi kèm lần chạy này. Giao diện đặt tên run `t6_baseline`, vì vậy ảnh là minh họa các scalar đang hiển thị, **không xác nhận run được gắn nhãn `lr=1e-2`**.
 
-![TensorBoard được gửi cùng thí nghiệm learning rate 1e-2](outputs/t6_lr_1e-2_tensorboard.png)
+![TensorBoard được gửi cùng thí nghiệm learning rate 1e-2](../outputs/members/t6_lr_1e-2_tensorboard.png)
 
 ### 4.3 Nhận xét nhóm learning rate
 
@@ -117,9 +117,9 @@ Các thí nghiệm giữ Adam, `lr=1e-3`, cùng ResNet18 và dataset; chỉ thay
 
 **Đánh giá:** Batch 32 đạt test accuracy cao nhất toàn bộ thí nghiệm đã gửi: 80.87% ở epoch 5. Test loss cuối cũng thấp nhất trong nhóm batch size. So với baseline batch 64, accuracy cao nhất tăng 0.24 điểm phần trăm; mức chênh nhỏ và cần nhiều lần chạy để xác định có ổn định hay không.
 
-![Output chỉ số batch size 32 theo epoch](outputs/t6_batch_32_metrics.png)
+![Output chỉ số batch size 32 theo epoch](../outputs/members/t6_batch_32_metrics.png)
 
-![TensorBoard được gửi cùng thí nghiệm batch size 32](outputs/t6_batch_32_tensorboard.png)
+![TensorBoard được gửi cùng thí nghiệm batch size 32](../outputs/members/t6_batch_32_tensorboard.png)
 
 ### 5.2 Batch size 64 — baseline
 
@@ -137,9 +137,9 @@ Baseline đạt 80.63% test accuracy ở epoch 3 và 80.41% ở epoch 5. Đây l
 
 **Đánh giá:** Batch 128 đạt cao nhất 80.43% ở epoch 4. Tại epoch 5 train accuracy còn tăng nhưng test accuracy giảm nhẹ, một khoảng cách train/test xuất hiện. Thời gian mỗi epoch gần với các cấu hình còn lại trong số liệu đã gửi.
 
-![Output chỉ số batch size 128 theo epoch](outputs/t6_batch_128_metrics.png)
+![Output chỉ số batch size 128 theo epoch](../outputs/members/t6_batch_128_metrics.png)
 
-![TensorBoard được gửi cùng thí nghiệm batch size 128](outputs/t6_batch_128_tensorboard.png)
+![TensorBoard được gửi cùng thí nghiệm batch size 128](../outputs/members/t6_batch_128_tensorboard.png)
 
 ### 5.4 Nhận xét nhóm batch size
 
@@ -165,9 +165,9 @@ Batch size 32 nhỉnh hơn trong lần chạy quan sát được. Không thấy 
 
 **Đánh giá:** SGD + momentum tăng test accuracy qua từng epoch và đạt 80.20% ở epoch 5. Kết quả gần baseline nhưng thấp hơn mức tốt nhất của Adam baseline 0.43 điểm phần trăm. Đây là so sánh đúng cho hai cấu hình cụ thể đã chạy; chưa chứng minh Adam luôn tốt hơn SGD vì mỗi optimizer có thể cần learning rate phù hợp riêng.
 
-![Output chỉ số SGD momentum 0.9 theo epoch](outputs/t6_sgd_momentum_metrics.png)
+![Output chỉ số SGD momentum 0.9 theo epoch](../outputs/members/t6_sgd_momentum_metrics.png)
 
-![TensorBoard được gửi cùng thí nghiệm SGD momentum 0.9](outputs/t6_sgd_momentum_tensorboard.png)
+![TensorBoard được gửi cùng thí nghiệm SGD momentum 0.9](../outputs/members/t6_sgd_momentum_tensorboard.png)
 
 ## 7. Thí nghiệm regularization
 
@@ -185,7 +185,7 @@ Batch size 32 nhỉnh hơn trong lần chạy quan sát được. Không thấy 
 
 **Đánh giá:** Weight decay đạt cao nhất 80.03% ở epoch 4; thấp hơn baseline 0.60 điểm phần trăm. Test loss tiếp tục giảm nhẹ đến epoch 5 trong khi test accuracy gần như giữ nguyên. Lần chạy này không cho thấy weight decay cải thiện accuracy, nhưng vẫn có thể ảnh hưởng đến ổn định/tổng quát hóa ở các lần chạy khác.
 
-![Output chỉ số weight decay 1e-4 theo epoch](outputs/t6_weight_decay_1e-4_metrics.png)
+![Output chỉ số weight decay 1e-4 theo epoch](../outputs/members/t6_weight_decay_1e-4_metrics.png)
 
 ### 7.2 Dropout
 
@@ -201,7 +201,7 @@ Batch size 32 nhỉnh hơn trong lần chạy quan sát được. Không thấy 
 
 **Đánh giá:** Test accuracy cao nhất là 79.84% ở epoch 4, thấp hơn baseline 0.79 điểm phần trăm. Dropout thường làm giảm độ chính xác train; ở đây train accuracy cuối là 76.27%, thấp hơn test accuracy 79.36%. Điều này chưa đủ để kết luận dropout ngăn overfitting hiệu quả, vì baseline cũng không cho thấy khoảng cách train–test lớn và chỉ có một lần chạy.
 
-![Output chỉ số Dropout theo epoch](outputs/t6_dropout_metrics.png)
+![Output chỉ số Dropout theo epoch](../outputs/members/t6_dropout_metrics.png)
 
 ## 8. So sánh tổng hợp và kết luận
 

@@ -2,7 +2,8 @@
 
 > **Nguồn đề bài**: `Slide/Chapter 3 - TRAINING DEEP NEURAL NETWORKS (1).pdf` — Trang 23 *(tham khảo thêm trang 21: Fine-tuning, trang 22: Regularization, trang 24: Ví dụ CIFAR-10)*  
 > **Phân tích đề bài & bẫy kỹ thuật**: [`Lab/lab2/README.md`](./README.md)  
-> **Mô hình làm việc**: **Tất cả tự code Baseline chuẩn (`ResNet18` Freeze + TensorBoard) + 1 hướng chuyên sâu → Mở Pull Request → Discussion → Lead chốt bản cuối.**
+> **Mô hình làm việc**: **Tất cả tự code Baseline chuẩn (`ResNet18` Freeze + TensorBoard) + 1 hướng chuyên sâu → Mở Pull Request → Discussion → Lead chốt bản cuối.**  
+> **Bản nộp chính đã chốt**: [`lab2_e2e_v2.ipynb`](./lab2_e2e_v2.ipynb) (`93.46% test accuracy`) · Toàn bộ notebook `T1–T7` (gồm `T2`) đã gom gọn trong [`submissions/`](./submissions/).
 
 ---
 

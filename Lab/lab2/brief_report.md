@@ -14,6 +14,16 @@
 
 ---
 
+## 1.5. Bản nộp chính thức (`lab2_e2e_v2.ipynb`)
+
+- **Notebook chính**: [`lab2_e2e_v2.ipynb`](./lab2_e2e_v2.ipynb) (`57` cells, `0` lỗi, `0` comment) kèm EDA tương tác [`eda_visual_v2.html`](./eda_visual_v2.html) và kết quả tại [`outputs/full/`](./outputs/full/).
+- **Kết quả chính (`Tesla T4`, `44,781 train / 5,000 val / 10,000 test`, `5 epochs`, backbone đóng băng giữ `.eval()`)**:
+  - So sánh Freeze: `DenseNet121` **`90.48%`** (`val`) > `ResNet18` `87.88%` (`val`) > `VGG16` `85.56%` (`val`).
+  - **Model tốt nhất**: `ResNet18` mở khóa `layer4` + `fc` (`lr=1e-4`, `batch_size=64`, `RandomHorizontalFlip`) → **`94.16%` val** / **`93.46%` test accuracy**.
+- **Tài liệu đi kèm**: [`docs/lab2-flow-plan.md`](./docs/lab2-flow-plan.md), [`docs/review.md`](./docs/review.md), [`docs/tu-van-dap-lab2.md`](./docs/tu-van-dap-lab2.md), [`docs/t6_report.md`](./docs/t6_report.md).
+
+---
+
 ## 2. Bảng tổng hợp kết quả (`T1–T7`)
 
 | Mã | Mô hình / Chiến lược | Biến thay đổi | Tổng / Trainable Params | Thiết bị & split | Train Loss | Val / Test Loss | Test Acc (%) | s/ep | Ghi chú |
@@ -31,7 +41,7 @@
 - **Chế độ `BatchNorm2d` khi đóng băng backbone (phát hiện quan trọng nhất):** Với cùng `ResNet18` Freeze trên `50k` ảnh `224×224`, nhóm giữ backbone ở `.eval()` (**T1**: `86.98%`, **T3**: `86.96%`, **T5**: `86.98%`) cao hơn khoảng **`+6.3–6.7%`** so với nhóm gọi `model.train()` trên cả mô hình bị đóng băng (**T4**: `80.29%`, **T6**: `80.63%`), do `running_mean/var` của `BatchNorm2d` vẫn bị cập nhật ngay cả khi `requires_grad = False`.
 - **So sánh kiến trúc pre-trained:** `DenseNet121 Freeze` (**T3**: `89.54%`) vượt `ResNet18 Freeze` (`86.96%`) nhưng chậm hơn `~2.9×` (`375.3` vs `129.7 s/ep` trên MPS); `DenseNet121 Finetune` đạt `92.88%` (bắt đầu overfitting khi `Train 97.76%`). Trong cùng điều kiện **T4**, `ResNet50` (`81.91%`, `23.53M`) > `ResNet18` (`80.29%`, `11.18M`) > `MobileNetV2` (`77.60%`, `2.24M`, suy luận nhanh nhất `1.89 ms/img`).
 - **Chiến lược Transfer Learning (T5):** Trọng số pre-trained giúp hội tụ vượt trội — ngay Ep 1 `Full` đạt `92.91%` và `Freeze` đạt `85.37%` (đều cao hơn `Scratch` sau 5 epoch là `81.04%`). Sau 5 epoch: `Full` (`94.20%`) > `Partial layer4` (`91.00%`, đỉnh Ep 4 `93.05%`) > `Freeze` (`86.98%`, nhanh gấp `~7×` so với `Scratch`).
-- **Siêu tham số & Regularization (T6):** Chi tiết trong [`t6_report.md`](./t6_report.md). Trong ngân sách 5 epoch, `Adam(lr=1e-3, batch_size=32)` cao nhất (`80.87%`); `lr=1e-2` dao động mạnh ở Ep 5 (`75.25%`), `lr=1e-4` học chậm (`78.31%`).
+- **Siêu tham số & Regularization (T6):** Chi tiết trong [`docs/t6_report.md`](./docs/t6_report.md). Trong ngân sách 5 epoch, `Adam(lr=1e-3, batch_size=32)` cao nhất (`80.87%`); `lr=1e-2` dao động mạnh ở Ep 5 (`75.25%`), `lr=1e-4` học chậm (`78.31%`).
 - **Tiền xử lý đầu vào (T7):** Chi tiết mục 3 bên dưới (`Resize(224)` và ImageNet `mean/std` là hai yếu tố nâng chất lượng rõ rệt nhất).
 
 ---
@@ -60,8 +70,8 @@
 - **`Normalize`**: ImageNet chuẩn hơn `(0.5, 0.5, 0.5)` (`+3.55%` `Test Acc`, `Log-Loss` `0.4545` vs `0.5695`).
 - **`Augmentation`**: `HFlip` đạt `Val Acc` (`86.80%`) và `Log-Loss` (`0.4491`) tốt nhất; `Crop+HFlip` đạt `ECE` tốt nhất (`0.0175`), viền đen mặc định `padding=4` kéo nhẹ `Test Acc` xuống `83.45%`.
 - **Lỗi chính (`E0_baseline`)**: cặp `cat` (`F1=0.747`) ↔ `dog` (`F1=0.793`, `15%` mẫu `dog` đoán thành `cat`); nhóm phương tiện đạt `F1` `0.897–0.921`.
-- **Sản phẩm trực quan**: [`outputs/t7_transforms_preview.png`](./outputs/t7_transforms_preview.png), [`outputs/t7_transforms_tb.png`](./outputs/t7_transforms_tb.png), [`outputs/t7_predictions_cm.png`](./outputs/t7_predictions_cm.png), [`outputs/t7_results.json`](./outputs/t7_results.json).
-- **Mở TensorBoard**: `tensorboard --logdir=Lab/lab2/runs`.
+- **Sản phẩm trực quan**: [`outputs/members/t7_transforms_preview.png`](./outputs/members/t7_transforms_preview.png), [`outputs/members/t7_transforms_tb.png`](./outputs/members/t7_transforms_tb.png), [`outputs/members/t7_predictions_cm.png`](./outputs/members/t7_predictions_cm.png), [`outputs/members/t7_results.json`](./outputs/members/t7_results.json).
+- **Mở TensorBoard**: `uv run tensorboard --logdir=Lab/lab2/runs/full` (hoặc `Lab/lab2/runs` để xem cả `T7`).
 
 ---
 
