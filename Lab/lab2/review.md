@@ -1,7 +1,7 @@
 # Đánh giá kỹ thuật & Kết quả thực chạy — `Lab2_E2E/lab2_e2e.ipynb`
 
 > **Chế độ**: **Chỉ đọc & ghi nhận tại `review.md`** — không chỉnh sửa `lab2_e2e.ipynb` hay `results.json`. Các sửa đổi Markdown nằm ở `lab2_e2e_v1.ipynb`.  
-> **Cơ sở kiểm tra**: Đọc `61` cells (`653` dòng code), `AST`, `ruff` (`F821, F841, F401`), zero-comment, test hook `Grad-CAM` (CPU), đối chiếu [`notes/lab2-flow-plan.md`](../notes/lab2-flow-plan.md), đọc toàn bộ output `Tesla T4` (`28` code cell đã chạy), kiểm tra trực quan `5` ảnh PNG (`curves.png`, `val_confusion.png`, `val_worst_errors.png`, `val_gradcam.png`, `test_confusion.png`) và chạy audit chỉ đọc độ nhạy `test ↔ train`.
+> **Cơ sở kiểm tra**: Đọc `61` cells (`653` dòng code), `AST`, `ruff` (`F821, F841, F401`), zero-comment, test hook `Grad-CAM` (CPU), đối chiếu [`docs/lab2-flow-plan.md`](./docs/lab2-flow-plan.md), đọc toàn bộ output `Tesla T4` (`28` code cell đã chạy), kiểm tra trực quan `5` ảnh PNG (`curves.png`, `val_confusion.png`, `val_worst_errors.png`, `val_gradcam.png`, `test_confusion.png`) và chạy audit chỉ đọc độ nhạy `test ↔ train`.
 
 ---
 

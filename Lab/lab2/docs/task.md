@@ -1,9 +1,9 @@
 # Phân Công & Kế Hoạch Thực Hiện — Lab 2 (Pre-trained Models & TensorBoard)
 
 > **Nguồn đề bài**: `Slide/Chapter 3 - TRAINING DEEP NEURAL NETWORKS (1).pdf` — Trang 23 *(tham khảo thêm trang 21: Fine-tuning, trang 22: Regularization, trang 24: Ví dụ CIFAR-10)*  
-> **Phân tích đề bài & bẫy kỹ thuật**: [`Lab/lab2/README.md`](./README.md)  
+> **Phân tích đề bài & bẫy kỹ thuật**: [`Lab/lab2/README.md`](../README.md)  
 > **Mô hình làm việc**: **Tất cả tự code Baseline chuẩn (`ResNet18` Freeze + TensorBoard) + 1 hướng chuyên sâu → Mở Pull Request → Discussion → Lead chốt bản cuối.**  
-> **Bản nộp chính đã chốt**: [`lab2_e2e_v2.ipynb`](./lab2_e2e_v2.ipynb) (`93.46% test accuracy`) · Toàn bộ notebook `T1–T7` (gồm `T2`) đã gom gọn trong [`submissions/`](./submissions/).
+> **Bản nộp chính đã chốt**: [`lab2_e2e_v2.ipynb`](../lab2_e2e_v2.ipynb) (`93.46% test accuracy`) · Toàn bộ notebook `T1–T7` (gồm `T2`) đã gom gọn trong [`submissions/`](../submissions/).
 
 ---
 
@@ -115,5 +115,5 @@ Mỗi thành viên điền **Họ tên / Tên nhánh** vào **1 dòng** và cậ
 - [x] Mỗi thành viên có file riêng trong `Lab/lab2/submissions/` (bản chính chốt: `Lab/lab2/lab2_e2e_v2.ipynb`, `0` lỗi, `0` comment).
 - [x] Có đủ ảnh chụp biểu đồ TensorBoard so sánh (`Loss`, `Accuracy`) trong `Lab/lab2/outputs/members/` và ảnh nhúng + `outputs/full/` của bản chính `v2`.
 - [x] Repo **không** dính `data/`, `.pth`/`.pt`, hay log thô trong `runs/` (log được giữ local tại `Lab/lab2/runs/`).
-- [x] Đã tổng hợp bảng mục 5, hoàn thiện `Lab/lab2/brief_report.md` và ghi nhật ký tại `Lab/lab2/docs/worklog.md`.
-- [ ] Merge **PR #11** (`lab2/final-v2-vqd2k6` → `main`) để chốt bản final trên `main`.
+- [x] Đã tổng hợp bảng mục 5, hoàn thiện `Lab/lab2/brief_report.md` và ghi nhật ký tại `Lab/lab2/worklog.md`.
+- [x] Merge **PR #11** (`lab2/final-v2-vqd2k6` → `main`) để chốt bản final trên `main`.

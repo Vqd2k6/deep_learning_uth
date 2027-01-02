@@ -10,7 +10,7 @@
 
 - **Bản chính chốt:** [`lab2_e2e_v2.ipynb`](./lab2_e2e_v2.ipynb) (`ResNet18 layer4 + HFlip` → **`93.46%` test accuracy**, `DenseNet121 Freeze` `90.48%` val, `ResNet18 Freeze` `87.88%` val, `VGG16 Freeze` `85.56%` val).
 - **EDA tương tác:** [`eda_visual_v2.html`](./eda_visual_v2.html) (sinh bởi [`scripts/build_eda_html_v2.py`](./scripts/build_eda_html_v2.py)).
-- **Báo cáo & theo dõi nhóm:** [`brief_report.md`](./brief_report.md), [`task.md`](./task.md), và tài liệu chi tiết trong [`docs/`](./docs/) (`worklog.md`, `lab2-flow-plan.md`, `review.md`, `tu-van-dap-lab2.md`, `t6_report.md`).
+- **Báo cáo & theo dõi nhóm:** [`brief_report.md`](./brief_report.md), [`worklog.md`](./worklog.md), [`review.md`](./review.md), và tài liệu chi tiết trong [`docs/`](./docs/) (`task.md`, `lab2-flow-plan.md`, `tu-van-dap-lab2.md`, `t6_report.md`).
 - **Minh chứng 7 thành viên:** [`submissions/`](./submissions/) (`T1–T7`) và [`outputs/members/`](./outputs/members/).
 - **Kết quả bản chính:** [`outputs/full/`](./outputs/full/) (`curves.png`, `val_confusion.png`, `test_confusion.png`, `val_gradcam.png`, `val_worst_errors.png`, `demo.png`, `results.json`).
 - **Xem TensorBoard (local):** `uv run tensorboard --logdir=Lab/lab2/runs/full` (`runs/` được `.gitignore` chặn khỏi Git).

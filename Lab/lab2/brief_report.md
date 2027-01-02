@@ -20,7 +20,7 @@
 - **Kết quả chính (`Tesla T4`, `44,781 train / 5,000 val / 10,000 test`, `5 epochs`, backbone đóng băng giữ `.eval()`)**:
   - So sánh Freeze: `DenseNet121` **`90.48%`** (`val`) > `ResNet18` `87.88%` (`val`) > `VGG16` `85.56%` (`val`).
   - **Model tốt nhất**: `ResNet18` mở khóa `layer4` + `fc` (`lr=1e-4`, `batch_size=64`, `RandomHorizontalFlip`) → **`94.16%` val** / **`93.46%` test accuracy**.
-- **Tài liệu đi kèm**: [`docs/lab2-flow-plan.md`](./docs/lab2-flow-plan.md), [`docs/review.md`](./docs/review.md), [`docs/tu-van-dap-lab2.md`](./docs/tu-van-dap-lab2.md), [`docs/t6_report.md`](./docs/t6_report.md).
+- **Tài liệu đi kèm**: [`docs/lab2-flow-plan.md`](./docs/lab2-flow-plan.md), [`review.md`](./review.md), [`worklog.md`](./worklog.md), [`docs/tu-van-dap-lab2.md`](./docs/tu-van-dap-lab2.md), [`docs/t6_report.md`](./docs/t6_report.md).
 
 ---
 
