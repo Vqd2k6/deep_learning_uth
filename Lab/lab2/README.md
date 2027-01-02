@@ -10,7 +10,7 @@
 
 - **Bản chính chốt:** [`lab2_e2e_v2.ipynb`](./lab2_e2e_v2.ipynb) (`ResNet18 layer4 + HFlip` → **`93.46%` test accuracy**, `DenseNet121 Freeze` `90.48%` val, `ResNet18 Freeze` `87.88%` val, `VGG16 Freeze` `85.56%` val).
 - **EDA tương tác:** [`eda_visual_v2.html`](./eda_visual_v2.html) (sinh bởi [`scripts/build_eda_html_v2.py`](./scripts/build_eda_html_v2.py)).
-- **Báo cáo & theo dõi nhóm:** [`brief_report.md`](./brief_report.md), [`task.md`](./task.md), và tài liệu chi tiết trong [`docs/`](./docs/) (`lab2-flow-plan.md`, `review.md`, `tu-van-dap-lab2.md`, `t6_report.md`).
+- **Báo cáo & theo dõi nhóm:** [`brief_report.md`](./brief_report.md), [`task.md`](./task.md), và tài liệu chi tiết trong [`docs/`](./docs/) (`worklog.md`, `lab2-flow-plan.md`, `review.md`, `tu-van-dap-lab2.md`, `t6_report.md`).
 - **Minh chứng 7 thành viên:** [`submissions/`](./submissions/) (`T1–T7`) và [`outputs/members/`](./outputs/members/).
 - **Kết quả bản chính:** [`outputs/full/`](./outputs/full/) (`curves.png`, `val_confusion.png`, `test_confusion.png`, `val_gradcam.png`, `val_worst_errors.png`, `demo.png`, `results.json`).
 - **Xem TensorBoard (local):** `uv run tensorboard --logdir=Lab/lab2/runs/full` (`runs/` được `.gitignore` chặn khỏi Git).
@@ -45,15 +45,15 @@ flowchart LR
 3. **Theo dõi huấn luyện bằng TensorBoard**: Ghi lại các chỉ số (`Loss`, `Accuracy`, có thể thêm ảnh mẫu hoặc đồ thị kiến trúc) vào `Lab/lab2/runs/`.
 
 ### 7 bước tự cài đặt (*Steps*)
-- [ ] **Step 1 — Environment Setup**: Xác nhận đã cài `torch`, `torchvision`, `tensorboard` (đều đã có sẵn trong `pyproject.toml`, chạy `uv sync` nếu chưa cài). Khởi tạo `SummaryWriter` trỏ vào `Lab/lab2/runs/<ten-thi-nghiem>`.
-- [ ] **Step 2 — Load a Pre-trained Model**: Tải kiến trúc kèm trọng số ImageNet từ `torchvision.models` (dùng tham số `weights=...` chuẩn PyTorch mới thay cho `pretrained=True`).
-- [ ] **Step 3 — Explore the Model Architecture**: In kiến trúc mô hình để nhận diện tên các block, tầng phân loại cuối cùng, tổng số tham số và số tham số có thể huấn luyện (`requires_grad=True`).
-- [ ] **Step 4 — Adapt the Model for a Specific Task**:
+- [x] **Step 1 — Environment Setup**: Xác nhận đã cài `torch`, `torchvision`, `tensorboard` (đều đã có sẵn trong `pyproject.toml`, chạy `uv sync` nếu chưa cài). Khởi tạo `SummaryWriter` trỏ vào `Lab/lab2/runs/<ten-thi-nghiem>`.
+- [x] **Step 2 — Load a Pre-trained Model**: Tải kiến trúc kèm trọng số ImageNet từ `torchvision.models` (dùng tham số `weights=...` chuẩn PyTorch mới thay cho `pretrained=True`).
+- [x] **Step 3 — Explore the Model Architecture**: In kiến trúc mô hình để nhận diện tên các block, tầng phân loại cuối cùng, tổng số tham số và số tham số có thể huấn luyện (`requires_grad=True`).
+- [x] **Step 4 — Adapt the Model for a Specific Task**:
   - Thay tầng phân loại cuối sao cho `out_features` bằng số lớp của dataset (CIFAR-10 → `10`).
   - Chọn chiến lược **Freeze** (đóng băng các tầng trích xuất đặc trưng phía trước) hoặc **Fine-tune** (mở khóa một số khối cuối).
-- [ ] **Step 5 — Prepare the Data**: Tải dataset (gợi ý chuẩn theo slide trang 24: **CIFAR-10**), áp dụng `torchvision.transforms` (resize phù hợp, chuyển Tensor, normalize đúng chuẩn) và tạo `DataLoader` cho `train` và `test`.
-- [ ] **Step 6 — Train the Model**: Thiết lập `device` (GPU/MPS/CPU), loss (`CrossEntropyLoss`), optimizer (chỉ truyền các tham số đang `requires_grad=True`), chạy vòng lặp huấn luyện và ghi log lên TensorBoard (`add_scalar`).
-- [ ] **Step 7 — Evaluate the Model**: Đánh giá `Test Loss`, `Test Accuracy (%)`, thời gian huấn luyện (`model.eval()` + `torch.no_grad()`) và so sánh công bằng giữa các mô hình / cấu hình.
+- [x] **Step 5 — Prepare the Data**: Tải dataset (gợi ý chuẩn theo slide trang 24: **CIFAR-10**), áp dụng `torchvision.transforms` (resize phù hợp, chuyển Tensor, normalize đúng chuẩn) và tạo `DataLoader` cho `train` và `test`.
+- [x] **Step 6 — Train the Model**: Thiết lập `device` (GPU/MPS/CPU), loss (`CrossEntropyLoss`), optimizer (chỉ truyền các tham số đang `requires_grad=True`), chạy vòng lặp huấn luyện và ghi log lên TensorBoard (`add_scalar`).
+- [x] **Step 7 — Evaluate the Model**: Đánh giá `Test Loss`, `Test Accuracy (%)`, thời gian huấn luyện (`model.eval()` + `torch.no_grad()`) và so sánh công bằng giữa các mô hình / cấu hình.
 
 ---
 
